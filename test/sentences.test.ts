@@ -235,3 +235,16 @@ test("keeps a domain-like token whole", () => {
     ["J'ai bâti Untilt.app et My-tsundoku.app cette année. ", "Puis je me suis arrêté."]
   );
 });
+
+test("does not split at ! or ? followed by a comma, semicolon or colon", () => {
+  // Regression: punctuation-after-terminator — « c'est formidable !, et
+  // ensuite » was split after the « ! ». Fixed by the commit adding this test.
+  for (const p of [",", ";", ":"]) {
+    const text = `Quand même, c'est formidable !${p} et ensuite il partit. Fin.`;
+    assert.deepEqual(
+      detectSentences(text).map((s) => s.text),
+      [`Quand même, c'est formidable !${p} et ensuite il partit. `, "Fin."]
+    );
+  }
+  assert.equal(detectSentences("Vraiment ?, dit-il. Oui.").length, 2);
+});

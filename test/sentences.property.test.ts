@@ -92,3 +92,19 @@ test("property: a period directly followed by a letter never ends a range", () =
     RUNS
   );
 });
+
+test("property: ! or ? directly followed by , ; or : never ends a range", () => {
+  // Regression: punctuation-after-terminator — « formidable !, et » was split.
+  fc.assert(
+    fc.property(frenchish, (text) => {
+      for (const s of detectSentences(text)) {
+        if (s.end >= text.length) continue;
+        assert.ok(
+          !(/[!?]/.test(text[s.end - 1]!) && /[,;:]/.test(text[s.end]!)),
+          `split before a trailing punctuation at ${s.end}`
+        );
+      }
+    }),
+    RUNS
+  );
+});

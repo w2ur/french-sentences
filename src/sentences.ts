@@ -144,6 +144,11 @@ export function detectSentences(text: string): SentenceRange[] {
 
       if (isReal && text[endTerm] === "." && isGluedToLetter(text, endTerm)) isReal = false;
 
+      // `!` or `?` directly followed by `,` `;` `:` continues the sentence.
+      if (isReal && (text[endTerm] === "!" || text[endTerm] === "?") && /[,;:]/.test(text[endTerm + 1] ?? "")) {
+        isReal = false;
+      }
+
       // A terminator inside « » is still a real boundary if the next non-whitespace
       // character is the closing guillemet — consume the » into this sentence.
       if (!isReal && insideQuote) {
