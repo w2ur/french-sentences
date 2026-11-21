@@ -76,3 +76,19 @@ test("property: the result is deterministic", () => {
     RUNS
   );
 });
+
+test("property: a period directly followed by a letter never ends a range", () => {
+  // Regression: dot-before-letter — `Untilt.app` was split at its dot.
+  fc.assert(
+    fc.property(frenchish, (text) => {
+      for (const s of detectSentences(text)) {
+        if (s.end >= text.length) continue;
+        assert.ok(
+          !(text[s.end - 1] === "." && /\p{L}/u.test(text[s.end]!)),
+          `split inside a glued token at ${s.end}`
+        );
+      }
+    }),
+    RUNS
+  );
+});

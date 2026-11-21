@@ -117,6 +117,11 @@ function isDecimalDot(text: string, dotIndex: number): boolean {
   return /\d/.test(prev ?? "") && /\d/.test(next ?? "");
 }
 
+/** A period directly followed by a letter (`Untilt.app`) is not a boundary. */
+function isGluedToLetter(text: string, dotIndex: number): boolean {
+  return /\p{L}/u.test(text[dotIndex + 1] ?? "");
+}
+
 const TERMINATORS = new Set([".", "!", "?", "…"]);
 
 export function detectSentences(text: string): SentenceRange[] {
@@ -136,6 +141,8 @@ export function detectSentences(text: string): SentenceRange[] {
       if (isReal && ch === ".") {
         isReal = !isDecimalDot(text, i) && classifyAbbreviation(text, i) !== "guard";
       }
+
+      if (isReal && text[endTerm] === "." && isGluedToLetter(text, endTerm)) isReal = false;
 
       // A terminator inside « » is still a real boundary if the next non-whitespace
       // character is the closing guillemet — consume the » into this sentence.

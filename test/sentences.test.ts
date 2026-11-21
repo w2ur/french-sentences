@@ -223,3 +223,15 @@ test("decimal points hold, and French decimal commas need no guard", () => {
   assert.equal(detectSentences("Il a payé 5.4 euros. C'est cher.").length, 2);
   assert.equal(detectSentences("Il a payé 3. C'est peu.").length, 2);
 });
+
+test("keeps a domain-like token whole", () => {
+  // Regression: dot-before-letter — a dot followed directly by a letter split
+  // « Untilt.app » and « My-tsundoku.app » in two. The commit that fixes it
+  // is the one that adds this test (its hash cannot be written into itself).
+  const text = "J'ai bâti Untilt.app et My-tsundoku.app cette année. Puis je me suis arrêté.";
+  const r = detectSentences(text);
+  assert.deepEqual(
+    r.map((s) => s.text),
+    ["J'ai bâti Untilt.app et My-tsundoku.app cette année. ", "Puis je me suis arrêté."]
+  );
+});
