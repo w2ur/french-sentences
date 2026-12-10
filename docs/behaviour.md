@@ -35,6 +35,8 @@ when the closing guillemet follows it — so a multi-sentence quotation stays on
 unit, and the `»` is consumed into it rather than orphaned onto the next
 sentence. Curly `“ … ”` works the same way.
 
+**Continuations stay attached.** A terminator (`.`, `!`, `?`, `…`, or a `»` that closes a quoted one) whose next non-whitespace character is `,`, `;` or `:` is not a boundary: `« Non ! », répondit-il.` and `Il hésita..., puis partit.` are one sentence each.
+
 **Decimals.** A period between digits is a decimal point, not a boundary
 (`5.4`). French decimal commas (`5,4`) never needed a guard — a comma is not a
 sentence terminator — but they are covered by tests so the claim is checked.

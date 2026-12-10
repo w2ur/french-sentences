@@ -160,6 +160,16 @@ export function detectSentences(text: string): SentenceRange[] {
         }
       }
 
+      // A boundary whose next non-whitespace character is `,` `;` or `:` is never
+      // real: the text after it continues the sentence (`« Non ! », dit-il`,
+      // `Il hésita..., puis partit`). Checked after the guillemet rescue so a
+      // consumed » is covered too.
+      if (isReal) {
+        let after = endTerm + 1;
+        while (after < text.length && /\s/.test(text[after]!)) after++;
+        if (/[,;:]/.test(text[after] ?? "")) isReal = false;
+      }
+
       if (isReal) {
         let end = endTerm + 1;
         while (end < text.length && /\s/.test(text[end]!)) end++;

@@ -108,3 +108,23 @@ test("property: ! or ? directly followed by , ; or : never ends a range", () => 
     RUNS
   );
 });
+
+test("property: no range after the first starts with , ; or :", () => {
+  // Regression: range-starts-with-comma — a boundary before a comma-led
+  // continuation is never a sentence break. Fixed by the commit adding this test.
+  const punctuated = fc
+    .array(fc.constantFrom("Il dit", " « Non ", "!", "?", ".", "...", "…", " » ", ",", ";", ":", " ", "puis", "\n"), {
+      minLength: 0,
+      maxLength: 30,
+    })
+    .map((parts) => parts.join(""));
+  fc.assert(
+    fc.property(punctuated, (text) => {
+      const r = detectSentences(text);
+      for (const s of r.slice(1)) {
+        assert.ok(!/^\s*[,;:]/.test(s.text), `range starts with punctuation: ${JSON.stringify(s.text)}`);
+      }
+    }),
+    RUNS
+  );
+});

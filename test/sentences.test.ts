@@ -248,3 +248,25 @@ test("does not split at ! or ? followed by a comma, semicolon or colon", () => {
   }
   assert.equal(detectSentences("Vraiment ?, dit-il. Oui.").length, 2);
 });
+
+test("does not split before a comma, semicolon or colon after a closing guillemet or an ellipsis", () => {
+  // Regression: range-starts-with-comma — « Non ! », répondit-il. and
+  // « Il hésita..., puis partit. » produced a range starting with « , ».
+  // Fixed by the commit adding this test.
+  assert.deepEqual(
+    detectSentences("« Non ! », répondit-il.").map((s) => s.text),
+    ["« Non ! », répondit-il."]
+  );
+  assert.deepEqual(
+    detectSentences("« Quoi ? », fit-elle.").map((s) => s.text),
+    ["« Quoi ? », fit-elle."]
+  );
+  assert.deepEqual(
+    detectSentences("Il hésita..., puis partit.").map((s) => s.text),
+    ["Il hésita..., puis partit."]
+  );
+  assert.deepEqual(
+    detectSentences("Il hésita…, puis partit.").map((s) => s.text),
+    ["Il hésita…, puis partit."]
+  );
+});
