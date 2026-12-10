@@ -144,11 +144,6 @@ export function detectSentences(text: string): SentenceRange[] {
 
       if (isReal && text[endTerm] === "." && isGluedToLetter(text, endTerm)) isReal = false;
 
-      // `!` or `?` directly followed by `,` `;` `:` continues the sentence.
-      if (isReal && (text[endTerm] === "!" || text[endTerm] === "?") && /[,;:]/.test(text[endTerm + 1] ?? "")) {
-        isReal = false;
-      }
-
       // A terminator inside « » is still a real boundary if the next non-whitespace
       // character is the closing guillemet — consume the » into this sentence.
       if (!isReal && insideQuote) {
@@ -158,6 +153,16 @@ export function detectSentences(text: string): SentenceRange[] {
           isReal = true;
           endTerm = look;
         }
+      }
+
+      // A boundary whose next non-whitespace character is `,` `;` or `:` is never
+      // real: the text after it continues the sentence (`« Non ! », dit-il`,
+      // `Il hésita..., puis partit`). Checked after the guillemet rescue so a
+      // consumed » is covered too.
+      if (isReal) {
+        let after = endTerm + 1;
+        while (after < text.length && /\s/.test(text[after]!)) after++;
+        if (/[,;:]/.test(text[after] ?? "")) isReal = false;
       }
 
       if (isReal) {
