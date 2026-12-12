@@ -3,8 +3,8 @@ name: "French Sentences"
 tagline_fr: "Découpage de texte français en phrases, qui connaît les abréviations et les guillemets."
 tagline_en: "Splits French text into sentences, and knows French abbreviations and guillemets."
 about_en: "Splits French text into sentences. Knows French abbreviations, « guillemets » and decimals — where Intl.Segmenter does not. Zero dependencies, TypeScript, ESM."
-facts_fr: "35 abréviations françaises, 26 tests, zéro dépendance d'exécution."
-facts_en: "35 French abbreviations, 26 tests, zero runtime dependencies."
+facts_fr: "35 abréviations françaises, 32 tests, zéro dépendance d'exécution."
+facts_en: "35 French abbreviations, 32 tests, zero runtime dependencies."
 -->
 
 # French Sentences
