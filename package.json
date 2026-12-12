@@ -1,6 +1,6 @@
 {
   "name": "french-sentences",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "French sentence segmentation that knows French abbreviations and « guillemets ». Zero runtime dependencies, TypeScript, ESM.",
   "keywords": [
     "french",
